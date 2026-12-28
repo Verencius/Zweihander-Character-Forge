@@ -15,6 +15,6 @@ const state=()=>vm.runInContext('appUpdate',ctx),version=vm.runInContext('APP_RE
  await ctx.checkAppUpdate();assert.equal(state().status,'available');assert(ctx.appVersionCard().includes('Download update'));await ctx.downloadAppUpdate();assert.equal(state().status,'downloaded');assert.equal(downloads,1);
  assert.equal(downloadName,`Character-Forge-v${next}.html`);assert(state().message.includes('rename the download to match your existing app filename'));
  await ctx.checkAppUpdate();release.sha256='0'.repeat(64);await ctx.downloadAppUpdate();assert.equal(state().status,'error');assert.equal(downloads,1);
- mockFetch=async()=>({ok:true,json:async()=>({version:'bad',date:'x',sha256:'x'})});await ctx.checkAppUpdate();assert.equal(state().status,'error');assert(requested.every(url=>url.startsWith('https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-Sheet-App/main/')));
+ mockFetch=async()=>({ok:true,json:async()=>({version:'bad',date:'x',sha256:'x'})});await ctx.checkAppUpdate();assert.equal(state().status,'error');assert(requested.every(url=>url.startsWith('https://raw.githubusercontent.com/Verencius/Zweihander-Character-Forge/main/')));
  console.log('Passed: installed version, bundle manifest, version ordering, offline/current/new releases, verified download, and corrupted update rejection.');
 })().catch(error=>{console.error(error);process.exitCode=1});

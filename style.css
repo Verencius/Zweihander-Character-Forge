@@ -1233,3 +1233,11 @@ body.notes-only-printing #print-root .print-character-notes{break-before:auto;pa
 @media screen and (max-width:550px){.magic-list-entry{padding:7px;gap:5px}.magic-overview-entry{padding:7px;gap:5px}}
 
 .magic-list-entry summary::-webkit-details-marker,.magic-overview-entry summary::-webkit-details-marker{display:none}
+
+.campaign-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.campaign-zones .campaign-actions{margin-top:8px}.campaign-management{margin:0 0 20px;padding:16px;min-width:0}.campaign-management h4{margin:0 0 12px;color:var(--accent);overflow-wrap:anywhere}.campaign-management label{display:block;width:360px;max-width:100%;margin-bottom:12px}.campaign-management input{margin-top:5px}.campaign-management p{overflow-wrap:anywhere}
+
+.campaign-actions .campaign-icon-button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;padding:8px}.campaign-icon-button svg{width:21px;height:21px;pointer-events:none}.campaign-actions .campaign-remove-icon{color:var(--accent)}
+.forge-folder-warning:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px;padding:14px 16px;border:1px solid #a87b2c;border-left:4px solid #a87b2c;border-radius:4px;background:#fff0c8;color:#553d18}.forge-folder-warning-copy{display:flex;gap:10px;align-items:flex-start;min-width:0}.forge-folder-warning-copy>svg{width:22px;height:22px;flex-shrink:0;margin-top:1px}.forge-folder-warning strong{display:block}.forge-folder-warning p{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}.forge-folder-warning-actions{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+@media(max-width:650px){.forge-folder-warning:not([hidden]){align-items:flex-start;flex-direction:column}.forge-folder-warning-actions{margin-left:32px;max-width:100%}}
+
+.campaign-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}.campaign-card-heading h4{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}.campaign-zones .campaign-card-heading .campaign-actions{flex-shrink:0;flex-wrap:nowrap;margin-top:0}

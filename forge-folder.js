@@ -3,6 +3,7 @@ const FORGE_FOLDER_RECEIPT='zweihander-characterforge-folder-receipt-v1';
 let forgeFolder=null,forgeFolderRemembered=null,forgeFolderIndex=null,forgeFolderData=null,forgeFolderReceipt=null;
 let forgeFolderBaseline=new Map(),forgeFolderBusy=false,forgeFolderPaused=false,forgeFolderApplying=false,forgeFolderAgain=false,forgeFolderTimer=null,forgeFolderNeedsPermission=false,forgeFolderCanRetry=false;
 let forgeFolderMessage='No folder connected.';
+let forgeFolderStarting=true;
 try{forgeFolderReceipt=JSON.parse(localStorage.getItem(FORGE_FOLDER_RECEIPT)||'null');}catch{}
 const forgeFolderClone=value=>JSON.parse(JSON.stringify(value));
 function forgeFolderHash(value){let a=2166136261,b=5381;for(let i=0;i<value.length;i++){a=Math.imul(a^value.charCodeAt(i),16777619);b=Math.imul(b,33)^value.charCodeAt(i);}return (a>>>0).toString(16)+'-'+(b>>>0).toString(16)+'-'+value.length;}
@@ -69,7 +70,7 @@ async function forgeFolderSave(){
 }
 function forgeFolderApply(data){
  const valid=forgeFolderValidate(data);forgeFolderApplying=true;
- try{characters=forgeFolderClone(valid.characters);campaigns=forgeFolderClone(valid.campaigns);referenceEntries=validateReferenceEntries(valid.referenceLibrary||[]);referenceLibraries=collectReferenceLibraryNames(referenceEntries,valid.referenceLibraryNames||[]);referenceLibraryLocks=(valid.referenceLibraryLocks||[]).slice();referenceLibraryMetadata=validateLibraryMetadata(valid.referenceLibraryMetadata||[]);current=characters.find(c=>c.id===valid.activeCharacterId)||characters[0]||blank();forgeSyncSourceRevisions();persist();tab='Gallery';render();}finally{forgeFolderApplying=false;}
+ try{characters=forgeFolderClone(valid.characters);campaigns=forgeFolderClone(valid.campaigns);referenceEntries=validateReferenceEntries(valid.referenceLibrary||[]);referenceLibraries=collectReferenceLibraryNames(referenceEntries,valid.referenceLibraryNames||[]);referenceLibraryLocks=(valid.referenceLibraryLocks||[]).slice();referenceLibraryMetadata=validateLibraryMetadata(valid.referenceLibraryMetadata||[]);current=characters.find(c=>c.id===valid.activeCharacterId)||characters[0]||blank();if(typeof forgeSyncSourceRevisions==='function')forgeSyncSourceRevisions();else if(typeof trackCharacterRevisions==='function'){characterRevisionSnapshots.clear();trackCharacterRevisions();}persist();tab='Gallery';render();}finally{forgeFolderApplying=false;}
 }
 async function forgeFolderAttach(handle,automatic=false){
  if(forgeFolderBusy)return false;forgeFolderBusy=true;forgeFolderCanRetry=false;document.body.inert=true;
@@ -108,20 +109,38 @@ function forgeFolderSettingsLayout(){
  if(typeof window.showDirectoryPicker!=='function')return heading+'<p>Open Character Forge in desktop Chrome or Edge to connect a folder. Save JSON and full backups remain available in other browsers.</p></article>';
  return heading+'<p>Choose a parent folder to create <strong>CharacterForge</strong>, or choose an existing CharacterForge folder. Each new Survivor gets a JSON file automatically; edits save after a short pause. Campaigns and libraries are saved too.</p><p>Use a local folder or a synced Google Drive or OneDrive folder. Use one app tab or computer at a time and allow cloud sync to finish before switching. Removed Survivor files are kept for recovery.</p><div class="actions">'+forgeFolderButton('connect',forgeFolder||forgeFolderRemembered?'Choose another folder':'Set up CharacterForge',forgeFolderBusy)+forgeFolderButton('reconnect','Reconnect CharacterForge',forgeFolderBusy||!forgeFolder&&!forgeFolderRemembered)+forgeFolderButton('save','Save now',forgeFolderBusy||!forgeFolder||forgeFolderPaused)+forgeFolderButton('disconnect','Disconnect folder',forgeFolderBusy||!forgeFolder&&!forgeFolderRemembered)+(forgeFolderPaused?(forgeFolderCanRetry?forgeFolderButton('reconnect','Retry save',forgeFolderBusy):forgeFolderNeedsPermission?'':forgeFolderButton('load','Load folder data',forgeFolderBusy)+forgeFolderButton('keep','Save browser data',forgeFolderBusy)):'')+'</div><p role="status">'+esc(forgeFolderBusy?'Saving CharacterForge…':forgeFolderMessage)+'</p></article>';
 }
+function forgeFolderWarningLayout(){
+ if(forgeFolderStarting)return '';
+ const supported=typeof window.showDirectoryPicker==='function';
+ if(forgeFolder&&!forgeFolderPaused&&!forgeFolderNeedsPermission)return '';
+ let title='No backup folder set up',message='Characters are saved only in this browser. Set up a CharacterForge folder for automatic file backups.';
+ if(forgeFolderNeedsPermission){title='Backup folder needs reconnection';message='Automatic file backups are paused until folder access is renewed in Settings.';}
+ else if(forgeFolderPaused&&(forgeFolder||forgeFolderRemembered)){title='Automatic folder backups are paused';message=forgeFolderMessage;}
+ else if(!supported)message='Characters are saved only in this browser. Folder connections are unavailable here; use Save JSON or export a full backup to keep a separate copy.';
+ const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2zM12 9v5M12 17v.1"/></svg>';
+ return '<div class="forge-folder-warning-copy">'+icon+'<div><strong>'+esc(title)+'</strong><p>'+esc(message)+'</p></div></div><div class="forge-folder-warning-actions">'+forgeFolderButton('settings',supported?'Backup settings':'Backup options')+forgeFolderButton('backup','Export full backup')+'</div>';
+}
 function forgeFolderRefresh(){
  const settings=$('forge-folder-settings');if(settings)settings.outerHTML=forgeFolderSettingsLayout();
-
+ const warning=$('forge-folder-warning');if(warning){const html=forgeFolderWarningLayout();if(warning.innerHTML!==html)warning.innerHTML=html;warning.hidden=!html;}
 }
 async function forgeFolderStart(){
- if(typeof window.showDirectoryPicker!=='function'){forgeFolderRefresh();return;}
- try{const handle=await forgeFolderStore();if(!handle){forgeFolderRefresh();return;}forgeFolderRemembered=handle;if(handle.queryPermission&&await handle.queryPermission({mode:'readwrite'})!=='granted'){forgeFolderPaused=true;forgeFolderNeedsPermission=true;forgeFolderMessage='CharacterForge is remembered. Click Reconnect CharacterForge to renew folder permission.';forgeFolderRefresh();return;}await forgeFolderAttach(handle,true);}catch(error){forgeFolderMessage='Choose a CharacterForge folder to enable file autosave. '+error.message;forgeFolderRefresh();}
+ forgeFolderStarting=true;forgeFolderRefresh();
+ try{
+  if(typeof window.showDirectoryPicker!=='function')return;
+  const handle=await forgeFolderStore();if(!handle)return;forgeFolderRemembered=handle;
+  if(handle.queryPermission&&await handle.queryPermission({mode:'readwrite'})!=='granted'){forgeFolderPaused=true;forgeFolderNeedsPermission=true;forgeFolderMessage='CharacterForge is remembered. Click Reconnect CharacterForge to renew folder permission.';return;}
+  await forgeFolderAttach(handle,true);
+ }catch(error){forgeFolderMessage='Choose a CharacterForge folder to enable file autosave. '+error.message;}
+ finally{forgeFolderStarting=false;forgeFolderRefresh();}
 }
 const forgeFolderOriginalPersist=persist;persist=function(){const result=forgeFolderOriginalPersist();forgeFolderChanged();return result;};
 const forgeFolderOriginalRemember=rememberCurrentCharacter;rememberCurrentCharacter=function(){const result=forgeFolderOriginalRemember();forgeFolderChanged();return result;};
 const forgeFolderOriginalRestore=restoreLibraryBackup;restoreLibraryBackup=function(data){const result=forgeFolderOriginalRestore(data);if(result&&forgeFolder&&!forgeFolderApplying){forgeFolderPaused=true;forgeFolderMessage='Backup restored in the browser. Choose Save browser data or Load folder data to resume folder autosave.';forgeFolderRefresh();}return result;};
 const forgeFolderOriginalSettings=settingsLayout;settingsLayout=function(gmOnly=false){return forgeFolderOriginalSettings(gmOnly).replace('<article',forgeFolderSettingsLayout()+'<article');};
 const forgeFolderOriginalRender=render;render=function(){forgeFolderOriginalRender();forgeFolderRefresh();};
-function forgeFolderAction(event){const action=event.target.closest?.('[data-forge-folder]')?.dataset.forgeFolder;if(!action)return;if(action==='connect')forgeFolderConnect();if(action==='reconnect')forgeFolderReconnect();if(action==='save')forgeFolderSave();if(action==='disconnect')forgeFolderDisconnect();if(action==='load')forgeFolderResolve(false);if(action==='keep')forgeFolderResolve(true);if(action==='settings'){tab='Settings';render();$('forge-folder-settings')?.scrollIntoView?.({block:'start'});}}
+function forgeFolderAction(event){const action=event.target.closest?.('[data-forge-folder]')?.dataset.forgeFolder;if(!action)return;if(action==='connect')forgeFolderConnect();if(action==='reconnect')forgeFolderReconnect();if(action==='save')forgeFolderSave();if(action==='disconnect')forgeFolderDisconnect();if(action==='load')forgeFolderResolve(false);if(action==='keep')forgeFolderResolve(true);if(action==='backup')exportLibraryBackup();if(action==='settings'){tab='Settings';render();$('forge-folder-settings')?.scrollIntoView?.({block:'start'});}}
 $('editor').addEventListener('click',forgeFolderAction);
+$('forge-folder-warning')?.addEventListener('click',forgeFolderAction);
 window.addEventListener('beforeunload',event=>{if(forgeFolderBusy||forgeFolderPaused||forgeFolderTimer!==null){event.preventDefault();event.returnValue='';}});
 forgeFolderStart();

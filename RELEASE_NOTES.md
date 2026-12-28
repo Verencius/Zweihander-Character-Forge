@@ -1,3 +1,16 @@
+# Character Forge v1.10.0 — 2026-12-28
+
+- Add campaign rename and removal controls on campaign cards and tabs. Removal uses an inline confirmation and moves all assigned characters to Unassigned, including locked characters, while retaining their sheets, portraits, notes, IDs and lock states. Changes persist in browser saves, full backups and connected CharacterForge folders.
+- Replace campaign actions with folder, pencil and trash icons with tooltips and accessible labels. Campaign-card icons sit at the right of the first row beside the campaign name.
+- Show an amber warning when no CharacterForge backup folder is set up, folder access needs renewing or automatic file saving is paused. Include shortcuts to Settings → Saving and backups and Export full backup, with manual-backup guidance in browsers that cannot connect folders. The warning clears when folder saving is available and is excluded from printouts.
+- Update Help, README, repository links and the update source to the renamed **Verencius/Zweihander-Character-Forge** repository.
+
+Download **Character-Forge-v1.10.0.html** or **Character-Forge-v1.10.0.zip**. These contain the app and public Core Library, with no saved characters or backups. Shared database schema 7 and Core catalog 2026.12.04.4 are unchanged.
+
+Before updating, export a full backup and close Forge. Rename the downloaded HTML to match the existing app filename and replace it in the same folder, then reopen it in the same browser.
+
+Validation: all **78 test files passed**, including campaign rename/removal and locks, source revisions, connected-folder persistence, warning and reconnection states, clean starts, exclusion of private data from app/source packages, and verified update downloads. Release archives and checksums were verified.
+
 # Character Forge v1.9.0 — 2026-12-28
 
 - Publish a clean **Character-Forge-v1.9.0.html** and app ZIP containing the app and public Core Library, with no saved characters, portraits, personal notes, campaigns, custom libraries or connected-folder data.

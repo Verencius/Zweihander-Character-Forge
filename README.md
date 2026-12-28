@@ -1,10 +1,10 @@
 # Zweihänder Reforged Character Forge
 
-An offline character sheet builder based on the accompanying World Anvil templates. Current app version: **1.9.0** (2026-12-28).
+An offline character sheet builder based on the accompanying World Anvil templates. Current app version: **1.10.0** (2026-12-28).
 
 ## Start
 
-Download [**Character-Forge-v1.9.0.html**](https://github.com/Verencius/Zweihander-Reforged-Sheet-App/releases/download/v1.9.0/Character-Forge-v1.9.0.html) and open it in a modern browser. This single file contains the entire app: no installation, account, server, or internet connection is required.
+Download [**Character-Forge-v1.10.0.html**](https://github.com/Verencius/Zweihander-Character-Forge/releases/download/v1.10.0/Character-Forge-v1.10.0.html) and open it in a modern browser. This single file contains the entire app: no installation, account, server, or internet connection is required.
 
 ## Clean app downloads
 
@@ -113,7 +113,7 @@ Use **Restore backup** in Gallery to load this format (up to 50 MB). Restore val
 
 ### App versions and updates
 
-About shows the installed version and offers an on-demand GitHub update check. When a newer version is available, Download update verifies the standalone HTML file against the SHA-256 value in version.json. The downloaded filename includes the release version, for example Character-Forge-v1.9.0.html. Export a full backup, close the app, rename the download to match the existing app filename, replace it in the same folder, and reopen it. Keep using the same browser; changing the app filename or location can change which browser saves are available.
+About shows the installed version and offers an on-demand GitHub update check. When a newer version is available, Download update verifies the standalone HTML file against the SHA-256 value in version.json. The downloaded filename includes the release version, for example Character-Forge-v1.10.0.html. Export a full backup, close the app, rename the download to match the existing app filename, replace it in the same folder, and reopen it. Keep using the same browser; changing the app filename or location can change which browser saves are available.
 
 For a new release, increment APP_RELEASE.version in app.js and set its date, then run python release_forge.py. This builds the standalone Character Forge.html, its identical versioned download in downloads/, the app ZIP (containing the versioned HTML), source ZIP, version.json and checksums. Commit the source, standalone HTML, versioned HTML, app ZIP, manifest and checksums together. The unversioned bundle remains the updater download source for compatibility with earlier versions. The version manifest and all standalone HTML copies must come from the same build.
 
@@ -217,3 +217,9 @@ A local folder or synced Google Drive/OneDrive folder works. Use one app tab or 
 ## Alchemy export
 
 Choose **Export to Alchemy** beside Save JSON, then **Alchemy → Library → Characters → Create → Import**. The export includes the Survivor’s name, avatar, public biography, final attributes and bonuses, skill percentages and named weapons. The biography ends with “Yet I lived to tell the tale.” Each skill uses its attribute score plus 10 percentage points per purchased advance. Weapon status, private notes, Inner Strength and Tragic Flaw stay in Forge. Each import creates a new character using the detailed Survivor sheet in Of Elves and Men. Without an avatar, Alchemy uses its default image.
+
+## Managing campaign tabs
+
+Use **Rename campaign** or **Remove campaign** on the Campaigns page or inside a campaign tab. Names must be nonempty and unique (ignoring case), up to 100 characters. Renaming retains the campaign ID and assignments and updates its sidebar tab, character dropdowns and exports. Removal asks for confirmation, then moves every assigned character to Unassigned, including locked characters; character sheets, portraits, notes and lock states are kept. Changes save automatically and are included in full backups.
+
+Campaign actions use folder (open), pencil (rename) and trash (remove) icons with tooltips and accessible names. An amber warning below the save status appears when no CharacterForge backup folder is set up, folder access needs renewing, or file autosave is paused. Use **Backup settings** to open **Settings → Saving and backups**, or **Export full backup** for an immediate portable copy. The warning clears when automatic folder saving is available. Browsers without folder access show manual-backup guidance. The warning is excluded from printouts.

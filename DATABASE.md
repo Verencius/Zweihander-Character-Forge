@@ -4,7 +4,7 @@ Character Forge and the future Zweihander Reforged GM Companion can exchange dat
 
 ## Independent versions
 
-- **App version:** the Character Forge release, currently 1.9.0.
+- **App version:** the Character Forge release, currently 1.10.0.
 - **Database schema:** integer `7`. This governs data compatibility and migrations, independently of app releases.
 - **Bundled catalog version:** `2026.12.04.4`. This identifies the seed catalog packaged with the writing app, not an exact checksum or revision of a user's edited libraries. A different catalog version does not make an otherwise supported schema incompatible.
 
@@ -152,7 +152,7 @@ Removing an unlocked custom library requires an inline confirmation and rechecks
 
 ## Shared schema 7 compatibility
 
-Character Forge 1.6.1 and GM Companion accept shared schema 7. The GM build preflights source metadata via gm-identity.js. See the [GM Companion release notes](https://github.com/Verencius/Zweihander-Reforged-Sheet-App/releases/tag/gm-v1.1.0) for its import policy. Characters retain the Forge fields characterId/revision/updatedAt at the top level and a raw forgeSource snapshot of values/locked/campaign. Their receiving-app id remains local and is the key used by GM notes, session/scene attendance and initiative. All three source identity fields must be supplied together. Missing identity metadata denotes a legacy record, never an invitation to match by name.
+Character Forge 1.6.1 and GM Companion accept shared schema 7. The GM build preflights source metadata via gm-identity.js. See the [GM Companion release notes](https://github.com/Verencius/Zweihander-Character-Forge/releases/tag/gm-v1.1.0) for its import policy. Characters retain the Forge fields characterId/revision/updatedAt at the top level and a raw forgeSource snapshot of values/locked/campaign. Their receiving-app id remains local and is the key used by GM notes, session/scene attendance and initiative. All three source identity fields must be supplied together. Missing identity metadata denotes a legacy record, never an invitation to match by name.
 
 Forge source revisions and timestamps are retained verbatim apart from UTC millisecond normalization; GM-only changes never increment them. Higher revisions update player values; identical repeats are no-ops; older revisions are skipped; equal revisions with different content require inline review. Duplicate identities are ambiguous and cannot silently choose a target. GM backups preserve all fields; source exports use the retained source lock and campaign rather than GM-local assignment/lock changes.
 

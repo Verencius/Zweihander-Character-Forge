@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-Sheet-App/main/database-schema.json",
+  "$id": "https://raw.githubusercontent.com/Verencius/Zweihander-Character-Forge/main/database-schema.json",
   "title": "Zweihander Reforged shared Library database, schema 7",
   "type": "object",
   "required": [
