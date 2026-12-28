@@ -1,10 +1,10 @@
 # Zweihänder Reforged Character Forge
 
-An offline character sheet builder based on the accompanying World Anvil templates. Current app version: **1.7.0** (2026-12-22).
+An offline character sheet builder based on the accompanying World Anvil templates. Current app version: **1.8.0** (2026-12-28).
 
 ## Start
 
-Download **Character Forge.html** and open it in a modern browser. This single file contains the entire app: no installation, account, server, or internet connection is required.
+Download [**Character-Forge-v1.8.0.html**](https://github.com/Verencius/Zweihander-Reforged-Sheet-App/releases/download/v1.8.0/Character-Forge-v1.8.0.html) and open it in a modern browser. This single file contains the entire app: no installation, account, server, or internet connection is required.
 
 ## Features
 
@@ -76,7 +76,7 @@ Search shows matching entries out of the total in the selected library and categ
 
 ## Database compatibility
 
-App releases, database schema versions and bundled catalog versions are independent. This build uses database schema **6** and catalog **2026.12.04.4**. About displays both. Local saves, character JSON, shared Library exports, full backups and `version.json` include metadata with the shared `zweihander-reforged` database identifier. Legacy unversioned data is migrated without changing the saved fields. Newer unsupported schemas are rejected before writes.
+App releases, database schema versions and bundled catalog versions are independent. This build uses database schema **7** and catalog **2026.12.04.4**. About displays both. Local saves, character JSON, shared Library exports, full backups and `version.json` include metadata with the shared `zweihander-reforged` database identifier. Legacy unversioned data is migrated without changing the saved fields. Newer unsupported schemas are rejected before writes.
 
 The [shared database contract](DATABASE.md) and [Library JSON schema](database-schema.json) define the exchange format for future GM Companion integration. This release establishes compatibility metadata; it does not yet synchronize the two apps. Existing storage keys and export envelope formats remain compatible.
 
@@ -109,9 +109,9 @@ Use **Restore backup** in Gallery to load this format (up to 50 MB). Restore val
 
 ### App versions and updates
 
-About shows the installed version and offers an on-demand GitHub update check. When a newer version is available, Download update verifies the standalone HTML file against the SHA-256 value in version.json. Export a full backup, close the app, replace the existing Character Forge.html in the same folder, and reopen it.
+About shows the installed version and offers an on-demand GitHub update check. When a newer version is available, Download update verifies the standalone HTML file against the SHA-256 value in version.json. The downloaded filename includes the release version, for example Character-Forge-v1.8.0.html. Export a full backup, close the app, rename the download to match the existing app filename, replace it in the same folder, and reopen it. Keep using the same browser; changing the app filename or location can change which browser saves are available.
 
-For a new release, increment APP_RELEASE.version in app.js and set its date, then run python package_app.py. Commit app.js, the rebuilt Character Forge.html, and the generated version.json together. The version manifest and standalone HTML must come from the same build.
+For a new release, increment APP_RELEASE.version in app.js and set its date, then run python release_forge.py. This builds the standalone Character Forge.html, its identical versioned download in downloads/, the app ZIP (containing the versioned HTML), source ZIP, version.json and checksums. Commit the source, standalone HTML, versioned HTML, app ZIP, manifest and checksums together. The unversioned bundle remains the updater download source for compatibility with earlier versions. The version manifest and all standalone HTML copies must come from the same build.
 
 ## Condition trackers
 

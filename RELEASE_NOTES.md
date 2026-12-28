@@ -1,3 +1,14 @@
+# Character Forge v1.8.0 — 2026-12-28
+
+- Include the release version in the standalone download filename: **Character-Forge-v1.8.0.html**.
+- Use versioned filenames for About → Download update and for the HTML inside the app ZIP. Future builds generate the matching filename automatically.
+- Preserve the unversioned repository bundle as the update source for older Forge versions. Both HTML copies are byte-identical and verified against version.json.
+- Update Help and download instructions. This release retains the folder autosave, Alchemy export and schema-7 compatibility from v1.7.0; database schema 7 and Core catalog 2026.12.04.4 are unchanged.
+
+Download **Character-Forge-v1.8.0.html**, or **Character-Forge-v1.8.0.zip**. Before updating, export a full backup and close the app. Rename the downloaded HTML to match the existing app filename and replace it in the same folder, then reopen it in the same browser. Changing the filename or location can change which browser saves are available; a full backup can restore them.
+
+Validation: all **75 test files passed**, including versioned update downloads, checksum rejection, folder autosave, Alchemy export and schema-7 compatibility. Release archives and HTML copies were verified byte-for-byte.
+
 # Character Forge v1.7.0 — 2026-12-22
 
 **Export to Alchemy** now creates a detailed Survivor in Of Elves and Men.

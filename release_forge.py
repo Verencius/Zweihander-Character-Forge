@@ -26,13 +26,15 @@ def archive(path, entries):
 
 app = downloads / f'Character-Forge-v{version}.zip'
 source = downloads / f'Character-Forge-v{version}-Source.zip'
-app_names = ['Character Forge.html', 'README.md', 'RELEASE_NOTES.md', 'LICENSE', 'version.json', 'database-schema.json', 'DATABASE.md']
-archive(app, [(name, root / name) for name in app_names])
+versioned = downloads / f'Character-Forge-v{version}.html'
+app_names = ['README.md', 'RELEASE_NOTES.md', 'LICENSE', 'version.json', 'database-schema.json', 'DATABASE.md']
+archive(app, [(versioned.name, versioned)] + [(name, root / name) for name in app_names])
 extensions = {'.js', '.cjs', '.css', '.html', '.md', '.json', '.py'}
 entries = [(p.name, p) for p in root.iterdir() if p.is_file() and (p.suffix in extensions or p.name in {'.gitattributes', '.gitignore', 'LICENSE'})]
 entries += [(p.relative_to(root).as_posix(), p) for p in (root / 'qa').rglob('*') if p.is_file() and p.suffix in {'.cjs', '.js', '.md'}]
+entries.append((versioned.relative_to(root).as_posix(), versioned))
 archive(source, entries)
-files = [root / 'Character Forge.html', root / 'version.json', app, source]
+files = [root / 'Character Forge.html', versioned, root / 'version.json', root / 'database-schema.json', app, source]
 (downloads / f'Character-Forge-v{version}-SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(root).as_posix()}\n' for p in files), encoding='utf-8', newline='\n')
 assert sha(root / 'Character Forge.html') == manifest['sha256']
 print(f'Verified Character Forge {version}: app ZIP, source ZIP, manifest and checksums.')

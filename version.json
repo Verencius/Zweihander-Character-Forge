@@ -1,7 +1,7 @@
 {
-  "version": "1.7.0",
-  "date": "2026-12-22",
-  "sha256": "d0eb7dd467cf8a48b91cc0fcd2817e36beb93de6b974a9f17c0b01819ef38d31",
+  "version": "1.8.0",
+  "date": "2026-12-28",
+  "sha256": "035ba3f1bb240af78b5d4cccccfa225d80904e24fb3856d8bdbb5df9e1f3f722",
   "database": {
     "id": "zweihander-reforged",
     "schemaVersion": 7,

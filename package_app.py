@@ -38,6 +38,11 @@ print('Built self-contained Character Forge.html')
 app=(p/'app.js').read_text(encoding='utf-8-sig')
 release=re.search(r"const APP_RELEASE=\{version:'([^']+)',date:'([^']+)'\}",app)
 if not release: raise ValueError('Missing app release version')
+downloads=p/'downloads'
+downloads.mkdir(exist_ok=True)
+versioned=downloads/f'Character-Forge-v{release[1]}.html'
+versioned.write_bytes((p/'Character Forge.html').read_bytes())
+print('Built versioned standalone '+versioned.name)
 database=re.search(r'const DATABASE=Object\.freeze\((\{[^\n]+\})\);',app)
 if not database: raise ValueError('Missing database version metadata')
 manifest={'version':release[1],'date':release[2],'sha256':hashlib.sha256((p/'Character Forge.html').read_bytes()).hexdigest(),'database':json.loads(database[1])}
