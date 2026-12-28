@@ -4,7 +4,7 @@ Character Forge and the future Zweihander Reforged GM Companion can exchange dat
 
 ## Independent versions
 
-- **App version:** the Character Forge release, currently 1.8.0.
+- **App version:** the Character Forge release, currently 1.9.0.
 - **Database schema:** integer `7`. This governs data compatibility and migrations, independently of app releases.
 - **Bundled catalog version:** `2026.12.04.4`. This identifies the seed catalog packaged with the writing app, not an exact checksum or revision of a user's edited libraries. A different catalog version does not make an otherwise supported schema incompatible.
 

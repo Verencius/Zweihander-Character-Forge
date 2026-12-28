@@ -1,6 +1,7 @@
 """Build deterministic Character Forge release archives and checksums."""
 from pathlib import Path
 import hashlib, json, subprocess, sys, zipfile
+from release_sources import source_entries
 
 root = Path(__file__).resolve().parent
 subprocess.run([sys.executable, str(root / 'package_app.py')], cwd=root, check=True)
@@ -29,10 +30,7 @@ source = downloads / f'Character-Forge-v{version}-Source.zip'
 versioned = downloads / f'Character-Forge-v{version}.html'
 app_names = ['README.md', 'RELEASE_NOTES.md', 'LICENSE', 'version.json', 'database-schema.json', 'DATABASE.md']
 archive(app, [(versioned.name, versioned)] + [(name, root / name) for name in app_names])
-extensions = {'.js', '.cjs', '.css', '.html', '.md', '.json', '.py'}
-entries = [(p.name, p) for p in root.iterdir() if p.is_file() and (p.suffix in extensions or p.name in {'.gitattributes', '.gitignore', 'LICENSE'})]
-entries += [(p.relative_to(root).as_posix(), p) for p in (root / 'qa').rglob('*') if p.is_file() and p.suffix in {'.cjs', '.js', '.md'}]
-entries.append((versioned.relative_to(root).as_posix(), versioned))
+entries = source_entries(root, versioned)
 archive(source, entries)
 files = [root / 'Character Forge.html', versioned, root / 'version.json', root / 'database-schema.json', app, source]
 (downloads / f'Character-Forge-v{version}-SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(root).as_posix()}\n' for p in files), encoding='utf-8', newline='\n')

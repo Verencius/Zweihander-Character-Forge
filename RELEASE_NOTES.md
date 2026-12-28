@@ -1,3 +1,14 @@
+# Character Forge v1.9.0 — 2026-12-28
+
+- Publish a clean **Character-Forge-v1.9.0.html** and app ZIP containing the app and public Core Library, with no saved characters, portraits, personal notes, campaigns, custom libraries or connected-folder data.
+- Restrict source archives to an explicit list of public app files. Local character exports, full backups, saved pages and connected CharacterForge folders are excluded even when present in the build directory.
+- Verify the complete standalone app starts with one unnamed blank character and no campaigns in an empty browser profile. Existing browser saves remain intact; characters shown after an update are loaded from browser storage or a connected folder, rather than included in the download.
+- Update Help and README to explain app downloads and personal backups. Shared database schema 7 and Core catalog 2026.12.04.4 are unchanged.
+
+Download **Character-Forge-v1.9.0.html** or **Character-Forge-v1.9.0.zip** to share the app. A character JSON export or full backup includes personal data. Before updating an existing installation, export a full backup, close Forge, rename the download to match the existing app filename and replace it in the same folder, then reopen it in the same browser.
+
+Validation: all **76 test files passed**, including a complete standalone clean-start check, preservation of existing browser characters, and isolated app/source packaging with injected private files. Release checksums and HTML copies were verified.
+
 # Character Forge v1.8.0 — 2026-12-28
 
 - Include the release version in the standalone download filename: **Character-Forge-v1.8.0.html**.

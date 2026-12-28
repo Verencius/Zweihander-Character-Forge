@@ -1,10 +1,14 @@
 # Zweihänder Reforged Character Forge
 
-An offline character sheet builder based on the accompanying World Anvil templates. Current app version: **1.8.0** (2026-12-28).
+An offline character sheet builder based on the accompanying World Anvil templates. Current app version: **1.9.0** (2026-12-28).
 
 ## Start
 
-Download [**Character-Forge-v1.8.0.html**](https://github.com/Verencius/Zweihander-Reforged-Sheet-App/releases/download/v1.8.0/Character-Forge-v1.8.0.html) and open it in a modern browser. This single file contains the entire app: no installation, account, server, or internet connection is required.
+Download [**Character-Forge-v1.9.0.html**](https://github.com/Verencius/Zweihander-Reforged-Sheet-App/releases/download/v1.9.0/Character-Forge-v1.9.0.html) and open it in a modern browser. This single file contains the entire app: no installation, account, server, or internet connection is required.
+
+## Clean app downloads
+
+The standalone HTML and release ZIPs contain no saved characters, portraits, personal notes, campaigns, custom libraries or connected-folder data. With empty browser storage, Forge opens an unnamed blank character and the public Core Library. Existing characters shown after an update come from browser storage or a previously connected CharacterForge folder; updating preserves those saves. Share the versioned app HTML or app ZIP, rather than a character JSON export or full backup. Source archives use an explicit list of public app files and exclude local exports and backups.
 
 ## Features
 
@@ -109,7 +113,7 @@ Use **Restore backup** in Gallery to load this format (up to 50 MB). Restore val
 
 ### App versions and updates
 
-About shows the installed version and offers an on-demand GitHub update check. When a newer version is available, Download update verifies the standalone HTML file against the SHA-256 value in version.json. The downloaded filename includes the release version, for example Character-Forge-v1.8.0.html. Export a full backup, close the app, rename the download to match the existing app filename, replace it in the same folder, and reopen it. Keep using the same browser; changing the app filename or location can change which browser saves are available.
+About shows the installed version and offers an on-demand GitHub update check. When a newer version is available, Download update verifies the standalone HTML file against the SHA-256 value in version.json. The downloaded filename includes the release version, for example Character-Forge-v1.9.0.html. Export a full backup, close the app, rename the download to match the existing app filename, replace it in the same folder, and reopen it. Keep using the same browser; changing the app filename or location can change which browser saves are available.
 
 For a new release, increment APP_RELEASE.version in app.js and set its date, then run python release_forge.py. This builds the standalone Character Forge.html, its identical versioned download in downloads/, the app ZIP (containing the versioned HTML), source ZIP, version.json and checksums. Commit the source, standalone HTML, versioned HTML, app ZIP, manifest and checksums together. The unversioned bundle remains the updater download source for compatibility with earlier versions. The version manifest and all standalone HTML copies must come from the same build.
 

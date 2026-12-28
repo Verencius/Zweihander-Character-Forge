@@ -1,0 +1,6 @@
+026b965a19e3a348dddbfef32b5a04a11bae8b47976827d904fa423f43fb1f89  Character Forge.html
+026b965a19e3a348dddbfef32b5a04a11bae8b47976827d904fa423f43fb1f89  downloads/Character-Forge-v1.9.0.html
+475b1ac74a60bb1ae76977c1635be01bf688370b29129fc49d7ba3e49bea905e  version.json
+411648f07e7cabcab0bddbccb1046cef96528b21908085898289ddef7a1e1ef9  database-schema.json
+7880117a4aae2cdb4afeda31a9a933bcb930296b947f8da4095d08d3d203722f  downloads/Character-Forge-v1.9.0.zip
+bd691fe649507a2579281726d4c31a73fc54c2beadf99037a63487840bb32219  downloads/Character-Forge-v1.9.0-Source.zip
